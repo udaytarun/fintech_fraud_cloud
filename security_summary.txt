@@ -1,0 +1,40 @@
+
+FinTech Cloud Fraud Detection – Security Summary
+-----------------------------------------------
+
+1. Authentication & Authorization:
+   - JWT-based authentication using HS256 algorithm (implemented in auth.py).
+   - Tokens are issued only after successful login (username/password).
+   - /predict endpoint is protected using OAuth2PasswordBearer + Depends(get_current_user).
+
+2. Secure API Access:
+   - Only authenticated clients can call the fraud detection API.
+   - Input validation using Pydantic models ensures well-formed requests.
+
+3. Audit Logging (Cloud Forensics):
+   - Every call to /predict is logged into fraud_logs.csv with:
+     * UTC timestamp
+     * Username
+     * Prediction result (Fraudulent / Legitimate)
+     * Amount
+   - These logs can be used for incident analysis and audit trails.
+
+4. Data at Rest:
+   - Model artifacts (fraud_model_smote.joblib, scaler.joblib) are stored as files.
+   - On a cloud platform like Render, disks are encrypted at rest by the provider.
+   - Logs and models are thus protected via provider-managed encryption.
+
+5. Data in Transit:
+   - When deployed on Render, the FastAPI service is automatically served over HTTPS.
+   - This ensures TLS encryption between client and API (no plaintext credentials or data).
+
+6. Cloud-Native Deployment:
+   - Application is containerized and deployed as a Web Service on Render.
+   - requirements.txt + runtime.txt specify the Python environment.
+   - Start command uses Uvicorn to run the FastAPI app as a production-ready server.
+
+This demonstrates a full AI + Cloud Security pipeline:
+- ML-based anomaly detection for credit card fraud.
+- JWT-secured REST API.
+- Cloud deployment with HTTPS and encrypted storage.
+- Audit logging for compliance and forensics.

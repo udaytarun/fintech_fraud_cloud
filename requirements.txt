@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+scikit-learn
+imbalanced-learn
+pandas
+numpy
+joblib
+python-jose[cryptography]
